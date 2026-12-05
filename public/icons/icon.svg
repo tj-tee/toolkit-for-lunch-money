@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Toolkit for Lunch Money">
+  <!-- Lunch Money orange tile -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#f2711c"/>
+  <!-- a receipt with a torn (zigzag) bottom -->
+  <path d="M36 24h56a4 4 0 0 1 4 4v76l-8-6-8 6-8-6-8 6-8-6-8 6-8-6-8 6V28a4 4 0 0 1 4-4z" fill="#ffffff"/>
+  <!-- item lines -->
+  <rect x="44" y="38" width="40" height="7" rx="3.5" fill="#f2711c" opacity="0.55"/>
+  <rect x="44" y="76" width="40" height="7" rx="3.5" fill="#f2711c" opacity="0.55"/>
+  <!-- the split -->
+  <rect x="28" y="57" width="72" height="8" rx="4" fill="#7a3108"/>
+</svg>

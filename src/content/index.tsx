@@ -1,40 +1,28 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { FeatureSettings } from "../types";
-import { getFeatures } from "../utils/settings";
+import { getFeatures, onFeaturesChanged } from "../utils/settings";
 
 // Import all feature components
 import AssignRemainingBalance from "./features/assignRemainingBalance";
 import StyleRemainingAmount from "./features/styleRemainingAmount";
 
 const App: React.FC = () => {
-  const [enabledFeatures, setEnabledFeatures] = useState<
-    Record<string, FeatureSettings>
-  >({});
-  const [loaded, setLoaded] = useState(false);
+  const [features, setFeatures] = useState<Record<string, FeatureSettings> | null>(null);
 
+  // Settings are read once and then followed through `chrome.storage.onChanged`,
+  // so features never touch storage from their DOM observers.
   useEffect(() => {
-    const loadFeatures = async () => {
-      const features = await getFeatures();
-      setEnabledFeatures(features);
-      setLoaded(true);
-    };
-
-    loadFeatures();
+    getFeatures().then(setFeatures);
+    return onFeaturesChanged(setFeatures);
   }, []);
 
-  if (!loaded) return null;
+  if (!features) return null;
 
   return (
     <>
-      {/* Only render features that are enabled */}
-
-      {enabledFeatures["assignRemainingBalance"]?.enabled && (
-        <AssignRemainingBalance />
-      )}
-      {enabledFeatures["styleRemainingAmount"]?.enabled && (
-        <StyleRemainingAmount />
-      )}
+      {features["assignRemainingBalance"]?.enabled && <AssignRemainingBalance />}
+      {features["styleRemainingAmount"]?.enabled && <StyleRemainingAmount />}
     </>
   );
 };

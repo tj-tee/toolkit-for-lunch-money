@@ -7,14 +7,18 @@ module.exports = {
   mode: "production",
   devtool: "source-map",
   entry: {
-    popup: "./src/popup/index.tsx",
+    sidepanel: "./src/sidepanel/index.tsx",
     options: "./src/options/index.tsx",
     content: "./src/content/index.tsx",
     background: "./src/background/index.ts",
+    hook: "./src/readers/hook.ts",
+    amazonReader: "./src/readers/amazon.ts",
+    walmartReader: "./src/readers/walmart.ts",
   },
   output: {
     path: path.resolve(__dirname, "dist"),
     filename: "[name].js",
+    clean: true,
   },
   module: {
     rules: [
@@ -25,7 +29,7 @@ module.exports = {
       },
       {
         test: /\.css$/,
-        use: ["style-loader", "css-loader", "postcss-loader"],
+        use: ["style-loader", "css-loader"],
       },
     ],
   },
@@ -34,9 +38,9 @@ module.exports = {
   },
   plugins: [
     new HtmlWebpackPlugin({
-      template: "./public/popup.html",
-      filename: "popup.html",
-      chunks: ["popup"],
+      template: "./public/sidepanel.html",
+      filename: "sidepanel.html",
+      chunks: ["sidepanel"],
     }),
     new HtmlWebpackPlugin({
       template: "./public/options.html",
@@ -46,7 +50,7 @@ module.exports = {
     new CopyWebpackPlugin({
       patterns: [
         { from: "public/manifest.json", to: "manifest.json" },
-        // { from: "public/icons", to: "icons" },
+        { from: "public/icons", to: "icons" },
       ],
     }),
   ],

@@ -1,0 +1,21 @@
+/* The settings page. Tokens and components come from ../ui/lm.css. */
+
+.page { max-width: 680px; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+.page__head { display: flex; align-items: center; gap: var(--space-3); }
+.logo { display: block; flex: none; border-radius: 8px; }
+
+.section { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
+.section__head { display: flex; flex-direction: column; gap: 2px; }
+
+.setting { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; padding-top: var(--space-3); border-top: 1px solid var(--border); }
+.setting--form { align-items: flex-end; }
+.setting--toggle { cursor: pointer; flex-wrap: nowrap; }
+.setting__name { font-weight: 600; }
+
+.group { display: flex; flex-direction: column; }
+.group + .group { margin-top: var(--space-2); }
+.group__label { font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); padding-bottom: var(--space-2); }
+.group .setting:first-of-type { border-top: 0; padding-top: 0; }
+.group .setting + .setting { margin-top: var(--space-3); }
+
+.page__foot { display: flex; gap: var(--space-3); flex-wrap: wrap; padding: 0 var(--space-1); }

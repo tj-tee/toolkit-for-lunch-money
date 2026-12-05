@@ -23,3 +23,6 @@ yarn-error.log*
 *.njsproj
 *.sln
 *.sw?
+# Real (redacted) retailer captures used by the tests: personal data, never commit
+tests/fixtures/
+tests/.out/

@@ -1,50 +1,21 @@
 import React, { useEffect } from "react";
-import { isFeatureEnabled } from "../../../utils/settings";
-import { styleRemainingAmountSettings } from "./settings";
+
+// Makes "Amount left to split" in Lunch Money's split dialog larger and
+// bolder. A stylesheet, not inline styles: nothing to re-apply when the dialog
+// re-renders, and Lunch Money keeps its own colours (the old version cleared
+// the amount's class and forced it white, which vanished in light mode).
+const CSS = `
+  .split-amount-left { line-height: 1.6em; font-size: 1.3em; font-variant-numeric: tabular-nums; }
+  .split-amount-left span { font-weight: 600; }
+`;
 
 const StyleRemainingAmount: React.FC = () => {
   useEffect(() => {
-    const styleRemainingAmount = async () => {
-      // Early returns for feature checks
-      const enabled = await isFeatureEnabled(styleRemainingAmountSettings.id);
-      if (!enabled || !window.location.href.includes("/transactions")) return;
-
-      const modalContainer = document.querySelector(
-        ".g-modal-container.visible"
-      );
-      if (!modalContainer) return;
-
-      // Style the remaining amount display
-      const remainingAmountElement = modalContainer.querySelector(
-        ".split-amount-left"
-      ) as HTMLElement;
-      if (remainingAmountElement) {
-        remainingAmountElement.style.cssText = ` 
-          line-height: 1.6em;
-          font-size: 1.3em;
-          font-family: 'Inconsolata'
-        `;
-
-        // Style the span containing the amount
-        const amountSpan = remainingAmountElement.querySelector(
-          "span"
-        ) as HTMLElement;
-        if (amountSpan) {
-          amountSpan.style.cssText = `
-            font-weight: 600;
-            color: #ffffff;
-          `;
-          amountSpan.className = "";
-        }
-      }
-    };
-
-    // Initial setup and watch for DOM changes
-    styleRemainingAmount();
-    const observer = new MutationObserver(styleRemainingAmount);
-    observer.observe(document.body, { childList: true, subtree: true });
-
-    return () => observer.disconnect();
+    const style = document.createElement("style");
+    style.id = "toolkit-style-remaining-amount";
+    style.textContent = CSS;
+    document.head.appendChild(style);
+    return () => style.remove();
   }, []);
 
   return null;

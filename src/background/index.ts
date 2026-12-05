@@ -1,11 +1,6 @@
-chrome.runtime.onInstalled.addListener(() => {
-  console.log("Lunch Money Toolkit installed!");
-});
+// The toolbar button opens the itemizer in Chrome's side panel.
+const openPanelOnClick = () =>
+  chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch((e) => console.error("sidePanel:", e));
 
-// Listen for messages from content scripts
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.type === "OPEN_OPTIONS") {
-    chrome.runtime.openOptionsPage();
-  }
-  return true;
-});
+chrome.runtime.onInstalled.addListener(openPanelOnClick);
+chrome.runtime.onStartup.addListener(openPanelOnClick);

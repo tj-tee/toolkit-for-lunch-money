@@ -2,11 +2,9 @@ import { FeatureSettings, SettingSection } from "../../../types";
 
 export const styleRemainingAmountSettings: FeatureSettings = {
   id: "styleRemainingAmount",
-  name: "Style Remaining Amount",
-  description:
-    "Improves the legibility of the remaining amount display in split views",
+  name: "Bigger remaining amount",
+  description: "Makes \"Amount left to split\" in the split dialog larger and bolder.",
   default: true,
   section: SettingSection.Transactions,
   enabled: true,
-  options: [],
 };
